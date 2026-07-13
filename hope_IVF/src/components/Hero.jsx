@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import logo from "../assets/logo.png";
+import DNAHelix from "./DNAHelix";
 
 export default function Hero() {
   return (
@@ -45,6 +46,9 @@ export default function Hero() {
         }}
       />
 
+      {/* Helix */}
+      <DNAHelix />
+
       {/* Content */}
       <div
         style={{
@@ -77,7 +81,7 @@ export default function Hero() {
 >
   HOPE INTERNATIONAL FERTILITY & IVF CENTRE
 </p> */}
-          
+
 
 
         {/* Heading */}

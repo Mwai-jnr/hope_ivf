@@ -1,34 +1,33 @@
-import { motion } from "framer-motion";
-import { useState } from "react";
-
-const data = [
-  "After years of trying, we finally became parents. Thank you!",
-  "Professional and compassionate care throughout our journey.",
-  "The best fertility clinic experience we could have hoped for."
-];
+import { Quote } from "lucide-react";
+import { testimonials } from "../data/site";
+import Reveal from "./Reveal";
 
 export default function Testimonials() {
-  const [index, setIndex] = useState(0);
-
   return (
-    <section style={{ padding: "80px 20px" }}>
-      <div style={{ maxWidth: "700px", margin: "auto", textAlign: "center" }}>
-        
-        <h2>What Our Patients Say</h2>
+    <section className="section">
+      <div className="container">
+        <Reveal className="section-head section-head--center">
+          <span className="eyebrow">Stories of hope</span>
+          <h2>From our families</h2>
+        </Reveal>
 
-        <motion.p
-          key={index}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          style={{ marginTop: "20px", color: "var(--text-secondary)" }}
-        >
-          "{data[index]}"
-        </motion.p>
-
-        <div style={{ marginTop: "20px" }}>
-          <button onClick={() => setIndex((index + 1) % data.length)}>
-            Next
-          </button>
+        <div className="grid grid--2">
+          {testimonials.map((t, i) => (
+            <Reveal
+              as="figure"
+              key={i}
+              delay={i * 0.06}
+              className={`card quote-card ${t.featured ? "quote-card--feature" : ""}`}
+            >
+              <div className="quote-card__body">
+                <Quote className="quote-mark" size={28} aria-hidden="true" />
+                <blockquote>{t.quote}</blockquote>
+                <figcaption>
+                  <strong>{t.author}</strong> · {t.role}
+                </figcaption>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

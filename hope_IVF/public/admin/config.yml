@@ -1,0 +1,90 @@
+# Decap CMS configuration for the Hope IVF blog.
+# The `backend` (GitHub repo + login) is set in admin/index.html so it works on any domain.
+# Paths are relative to the repository root; the website lives in the hope_IVF/ folder.
+
+# Lets you edit locally without logging in: run `npx decap-server` next to `npm run dev`,
+# then open http://localhost:5173/admin/index.html
+local_backend: true
+
+# Drafts → In review → Ready. Nothing goes live until it's published.
+publish_mode: editorial_workflow
+
+site_url: https://hopeivfclinic.com
+display_url: https://hopeivfclinic.com
+logo_url: /apple-touch-icon.png
+
+media_folder: hope_IVF/public/uploads
+public_folder: /uploads
+
+collections:
+  - name: blog
+    label: Blog articles
+    label_singular: Article
+    description: Articles shown on the Hope IVF blog (/blog).
+    folder: hope_IVF/content/blog
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: ["date", "title", "category"]
+    view_filters:
+      - label: Featured
+        field: featured
+        pattern: true
+    preview_path: blog/{{slug}}
+    fields:
+      - label: Title
+        name: title
+        widget: string
+
+      - label: Publish date
+        name: date
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+        picker_utc: true
+        default: "{{now}}"
+
+      - label: Topic
+        name: category
+        widget: select
+        options: ["IVF & IUI", "Male Fertility", "Women's Health", "Guides"]
+        default: Guides
+
+      - label: Summary
+        name: excerpt
+        widget: text
+        hint: One or two sentences shown on article cards and under the title. Aim for under 200 characters.
+
+      - label: Cover photo
+        name: cover
+        widget: image
+        required: false
+        choose_url: false
+        hint: Leave empty to use the illustrated cover for this topic. Only use photos the clinic owns or has a licence for.
+
+      - label: Feature at the top of the blog
+        name: featured
+        widget: boolean
+        default: false
+        hint: The newest featured article is shown large at the top of the blog page.
+
+      - label: Author
+        name: author
+        widget: string
+        default: Hope IVF Care Team
+
+      - label: Medically reviewed by
+        name: reviewer
+        widget: string
+        required: false
+        hint: e.g. "Dr. Zahra Mohdhar Omar". Only fill this in once the doctor has actually reviewed the article.
+
+      - label: Article
+        name: body
+        widget: markdown
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+        editor_components: [image]
+        hint: Use "Heading 2" for main sections (they appear in the article's side menu). Use a Quote block for a highlighted "Good to know" tip.

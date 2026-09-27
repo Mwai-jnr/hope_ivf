@@ -1,165 +1,108 @@
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import logo from "../assets/logo.png";
+import { ArrowRight, Check, HeartHandshake } from "lucide-react";
+import { contact } from "../data/site";
+import { WhatsAppIcon } from "./BrandIcons";
+import heroPhoto from "../assets/photos/hero-mother-baby.jpg";
+import doctorPhoto from "../assets/clinic/office.jpg";
+
+const fadeUp = (delay) => ({
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
+});
+
+const sellingPoints = [
+  "Female fertility specialist, 10+ years' experience",
+  "Sharia-compliant, completely confidential care",
+  "We speak English, Arabic & Swahili",
+];
+
+const whatsappHello = `${contact.whatsapp}?text=${encodeURIComponent(
+  "Hello Hope IVF, I'd like some advice about fertility treatment."
+)}`;
 
 export default function Hero() {
   return (
-    <section
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        position: "relative",
-        overflow: "hidden",
-        padding: "0 20px"
-      }}
-    >
-      {/* Pink Glow */}
-      <div
-        style={{
-          position: "absolute",
-          width: "600px",
-          height: "600px",
-          background:
-            "radial-gradient(circle, rgba(233,30,99,0.25), transparent 70%)",
-          top: "20%",
-          left: "50%",
-          transform: "translateX(-50%)",
-          filter: "blur(80px)",
-          zIndex: 0
-        }}
-      />
+    <section className="hero">
+      <div className="container hero__grid">
+        <div>
+          <motion.span className="eyebrow" {...fadeUp(0)}>
+            Fertility &amp; IVF Centre · Parklands, Nairobi
+          </motion.span>
 
-      {/* Gold Glow */}
-      <div
-        style={{
-          position: "absolute",
-          width: "500px",
-          height: "500px",
-          background:
-            "radial-gradient(circle, rgba(212,175,55,0.15), transparent 70%)",
-          bottom: "10%",
-          right: "20%",
-          filter: "blur(100px)",
-          zIndex: 0
-        }}
-      />
+          <motion.h1 {...fadeUp(0.1)}>
+            Your journey to parenthood <em>starts here</em>
+          </motion.h1>
 
-      {/* Content */}
-      <div
-        style={{
-          maxWidth: "900px",
-          textAlign: "center",
-          zIndex: 2
-        }}
-      >
-        {/* Logo */}
-<motion.img
-  src={logo}
-  alt="Hope IVF"
-  initial={{ opacity: 0, scale: 0.8 }}
-  animate={{ opacity: 1, scale: 1 }}
-  transition={{ duration: 0.8 }}
-  style={{
-    height: "130px",
-    marginBottom: "10px"
-  }}
-/>
+          <motion.p className="hero__lead" {...fadeUp(0.2)}>
+            Personalised, faith-aligned fertility care from a specialist who
+            listens — IVF, IUI, egg freezing and more, in a private and
+            supportive clinic.
+          </motion.p>
 
-{/* Clinic Name */}
-{/* <p
-  style={{
-    fontSize: "13px",
-    letterSpacing: "3px",
-    color: "var(--text-secondary)",
-    marginBottom: "20px"
-  }}
->
-  HOPE INTERNATIONAL FERTILITY & IVF CENTRE
-</p> */}
-          
+          <motion.ul className="hero__points" {...fadeUp(0.25)}>
+            {sellingPoints.map((point) => (
+              <li key={point}>
+                <span className="tick">
+                  <Check size={14} aria-hidden="true" />
+                </span>
+                {point}
+              </li>
+            ))}
+          </motion.ul>
 
+          <motion.div className="hero__actions" {...fadeUp(0.3)}>
+            <Link to="/contact" className="btn btn--primary btn--lg">
+              Book a consultation <ArrowRight size={18} />
+            </Link>
+            <a
+              href={whatsappHello}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn--whatsapp btn--lg"
+              data-placement="hero"
+            >
+              <WhatsAppIcon size={20} /> Chat on WhatsApp
+            </a>
+          </motion.div>
 
-        {/* Heading */}
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.8 }}
-          style={{
-            fontSize: "clamp(2.5rem, 5vw, 4rem)",
-            lineHeight: "1.2",
-            marginBottom: "20px"
-          }}
-        >
-          Your Journey to Parenthood{" "}
-          <span
-            style={{
-              background: "linear-gradient(90deg, #E91E63, #D4AF37)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent"
-            }}
-          >
-            Starts Here
-          </span>
-        </motion.h1>
+          <motion.p className="hero__micro" {...fadeUp(0.35)}>
+            Free expert advice on WhatsApp · Open Monday to Saturday
+          </motion.p>
+        </div>
 
-        {/* Subtext */}
-        <motion.p
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-          style={{
-            color: "var(--text-secondary)",
-            fontSize: "18px",
-            marginBottom: "40px"
-          }}
-        >
-          Advanced fertility care delivered with compassion, precision, and
-          unwavering commitment to your dream of family.
-        </motion.p>
-
-        {/* Buttons */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.8 }}
-          style={{
-            display: "flex",
-            gap: "20px",
-            justifyContent: "center",
-            flexWrap: "wrap"
-          }}
+          className="hero__visual"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* Primary */}
-          <button
-            style={{
-              background: "linear-gradient(90deg, #E91E63, #D4AF37)",
-              padding: "14px 30px",
-              borderRadius: "30px",
-              border: "none",
-              color: "#fff",
-              fontSize: "16px",
-              cursor: "pointer",
-              boxShadow: "0 10px 30px rgba(212,175,55,0.3)"
-            }}
-          >
-            Book Appointment
-          </button>
+          <div className="hero__ring" />
+          <img
+            src={heroPhoto}
+            alt="A smiling mother in hijab holding her baby"
+            className="hero__photo"
+            fetchPriority="high"
+          />
 
-          {/* Secondary */}
-          <button
-            style={{
-              background: "transparent",
-              padding: "14px 30px",
-              borderRadius: "30px",
-              border: "1px solid var(--gold)",
-              color: "var(--gold)",
-              fontSize: "16px",
-              cursor: "pointer"
-            }}
-          >
-            Explore Services
-          </button>
+          <Link to="/doctors" className="float-card float-card--a">
+            <img src={doctorPhoto} alt="" className="float-card__avatar" />
+            <div>
+              <strong>Dr. Zahra Omar</strong>
+              Fertility specialist · OB/GYN
+            </div>
+          </Link>
+
+          <div className="float-card float-card--b">
+            <span className="icon-badge icon-badge--accent">
+              <HeartHandshake size={18} aria-hidden="true" />
+            </span>
+            <div>
+              <strong>1,500+ families</strong>
+              95% patient satisfaction
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

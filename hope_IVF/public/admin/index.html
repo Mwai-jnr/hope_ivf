@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="cms-config-url" type="text/yaml" href="/admin/config.yml" />
+    <title>Hope IVF — Content Manager</title>
+    <script>
+      // Configure Decap before it loads. Logins go through this site's own /api/auth
+      // (see api/auth.js), so the admin works on whichever domain the site is served from.
+      window.CMS_MANUAL_INIT = true;
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/decap-cms@3.16.3/dist/decap-cms.js"></script>
+  </head>
+  <body>
+    <script>
+      CMS.init({
+        config: {
+          backend: {
+            name: "github",
+            repo: "Mwai-jnr/hope_ivf",
+            branch: "main",
+            base_url: window.location.origin,
+            auth_endpoint: "api/auth",
+          },
+        },
+      });
+
+      // Make the editor preview look like the live article.
+      CMS.registerPreviewStyle(
+        `
+        body { font-family: "DM Sans", system-ui, sans-serif; color: #1C2A20; background: #FAF8F3; padding: 24px; line-height: 1.7; font-size: 17px; }
+        h1, h2, h3 { font-family: "Fraunces", Georgia, serif; line-height: 1.2; }
+        h1 { font-size: 2.2rem; }
+        h2 { font-size: 1.6rem; margin-top: 1.8em; }
+        a { color: #1F602E; }
+        ul li::marker { color: #F35E19; }
+        blockquote { margin: 1.5em 0; padding: 16px 20px; border-left: 4px solid #1F602E; background: #E2EFE5; border-radius: 12px; }
+        blockquote p { margin: 0; }
+        img { max-width: 100%; border-radius: 16px; }
+        `,
+        { raw: true }
+      );
+      CMS.registerPreviewStyle(
+        "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Fraunces:opsz,wght@9..144,600&display=swap"
+      );
+    </script>
+  </body>
+</html>
